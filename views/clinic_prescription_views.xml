@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="clinic_prescription_view_list" model="ir.ui.view">
+        <field name="name">clinic.prescription.list</field>
+        <field name="model">clinic.prescription</field>
+        <field name="arch" type="xml">
+            <list string="Prescriptions" sample="1">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="medicine_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="clinic_prescription_view_form" model="ir.ui.view">
+        <field name="name">clinic.prescription.form</field>
+        <field name="model">clinic.prescription</field>
+        <field name="arch" type="xml">
+            <form string="Prescription" class="o_clinic_form">
+                <header>
+                    <button name="%(clinic_management.action_report_prescription)d"
+                            string="Print" type="action" class="btn-primary"
+                            icon="fa-print"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Patient">
+                            <field name="patient_id"/>
+                            <field name="consultation_id"
+                                   options="{'no_create': True}"/>
+                        </group>
+                        <group string="Doctor">
+                            <field name="doctor_id"/>
+                            <field name="date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Medicines" name="medicines">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="medicine_id"
+                                           options="{'no_create': True}"/>
+                                    <field name="dose"/>
+                                    <field name="frequency"/>
+                                    <field name="duration_days"/>
+                                    <field name="instructions"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Advice" name="advice">
+                            <field name="note" placeholder="Advice for the patient"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="clinic_prescription_view_search" model="ir.ui.view">
+        <field name="name">clinic.prescription.search</field>
+        <field name="model">clinic.prescription</field>
+        <field name="arch" type="xml">
+            <search string="Prescriptions">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="line_ids" string="Medicine"
+                       filter_domain="[('line_ids.medicine_id', 'ilike', self)]"/>
+                    <filter name="group_doctor" string="Doctor" context="{'group_by': 'doctor_id'}"/>
+                    <filter name="group_patient" string="Patient" context="{'group_by': 'patient_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="clinic_prescription_action" model="ir.actions.act_window">
+        <field name="name">Prescriptions</field>
+        <field name="res_model">clinic.prescription</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="clinic_prescription_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No prescription yet</p>
+            <p>A prescription is created from a consultation and prints on a
+               clean A4 sheet.</p>
+        </field>
+    </record>
+</odoo>

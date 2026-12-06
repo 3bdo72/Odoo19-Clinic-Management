@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo noupdate="1">
+    <record id="clinic_dashboard_main" model="clinic.dashboard">
+        <field name="name">Clinic Dashboard</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+    <record id="medicine_paracetamol" model="clinic.medicine">
+        <field name="name">Paracetamol</field>
+        <field name="form">tablet</field>
+        <field name="strength">500 mg</field>
+    </record>
+    <record id="medicine_amoxicillin" model="clinic.medicine">
+        <field name="name">Amoxicillin</field>
+        <field name="form">capsule</field>
+        <field name="strength">500 mg</field>
+    </record>
+    <record id="medicine_ibuprofen" model="clinic.medicine">
+        <field name="name">Ibuprofen</field>
+        <field name="form">tablet</field>
+        <field name="strength">400 mg</field>
+    </record>
+    <record id="medicine_omeprazole" model="clinic.medicine">
+        <field name="name">Omeprazole</field>
+        <field name="form">capsule</field>
+        <field name="strength">20 mg</field>
+    </record>
+    <record id="medicine_metformin" model="clinic.medicine">
+        <field name="name">Metformin</field>
+        <field name="form">tablet</field>
+        <field name="strength">500 mg</field>
+    </record>
+    <record id="medicine_cetirizine" model="clinic.medicine">
+        <field name="name">Cetirizine</field>
+        <field name="form">tablet</field>
+        <field name="strength">10 mg</field>
+    </record>
+    <record id="medicine_salbutamol" model="clinic.medicine">
+        <field name="name">Salbutamol</field>
+        <field name="form">inhaler</field>
+        <field name="strength">100 mcg</field>
+    </record>
+    <record id="medicine_ors" model="clinic.medicine">
+        <field name="name">Oral Rehydration Salts</field>
+        <field name="form">other</field>
+        <field name="strength">1 sachet</field>
+    </record>
+    <record id="service_general" model="clinic.service">
+        <field name="name">General Consultation</field>
+        <field name="code">CONS-GEN</field>
+        <field name="category">consultation</field>
+        <field name="price">250.0</field>
+    </record>
+    <record id="service_followup" model="clinic.service">
+        <field name="name">Follow-up Visit</field>
+        <field name="code">CONS-FUP</field>
+        <field name="category">consultation</field>
+        <field name="price">150.0</field>
+    </record>
+    <record id="service_ecg" model="clinic.service">
+        <field name="name">ECG</field>
+        <field name="code">IMG-ECG</field>
+        <field name="category">imaging</field>
+        <field name="price">300.0</field>
+    </record>
+    <record id="service_cbc" model="clinic.service">
+        <field name="name">Complete Blood Count</field>
+        <field name="code">LAB-CBC</field>
+        <field name="category">lab</field>
+        <field name="price">120.0</field>
+    </record>
+    <record id="service_dressing" model="clinic.service">
+        <field name="name">Dressing Change</field>
+        <field name="code">PROC-DRS</field>
+        <field name="category">procedure</field>
+        <field name="price">100.0</field>
+    </record>
+    <record id="service_vaccine" model="clinic.service">
+        <field name="name">Vaccination</field>
+        <field name="code">PROC-VAC</field>
+        <field name="category">procedure</field>
+        <field name="price">180.0</field>
+    </record>
+</odoo>

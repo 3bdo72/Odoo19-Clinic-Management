@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="rule_clinic_patient_company" model="ir.rule">
+        <field name="name">Patient: multi-company</field>
+        <field name="model_id" ref="model_clinic_patient"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_receptionist'))]"/>
+    </record>
+    <record id="rule_clinic_appointment_company" model="ir.rule">
+        <field name="name">Appointment: multi-company</field>
+        <field name="model_id" ref="model_clinic_appointment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_receptionist'))]"/>
+    </record>
+    <record id="rule_clinic_consultation_company" model="ir.rule">
+        <field name="name">Consultation: multi-company</field>
+        <field name="model_id" ref="model_clinic_consultation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_receptionist'))]"/>
+    </record>
+    <record id="rule_clinic_prescription_company" model="ir.rule">
+        <field name="name">Prescription: multi-company</field>
+        <field name="model_id" ref="model_clinic_prescription"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_receptionist'))]"/>
+    </record>
+    <record id="rule_clinic_charge_company" model="ir.rule">
+        <field name="name">Charge: multi-company</field>
+        <field name="model_id" ref="model_clinic_charge"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_receptionist'))]"/>
+    </record>
+    <record id="rule_clinic_doctor_company" model="ir.rule">
+        <field name="name">Doctor: multi-company</field>
+        <field name="model_id" ref="model_clinic_doctor"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_receptionist'))]"/>
+    </record>
+    <record id="rule_clinic_service_company" model="ir.rule">
+        <field name="name">Clinic service: multi-company</field>
+        <field name="model_id" ref="model_clinic_service"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_receptionist'))]"/>
+    </record>
+</odoo>

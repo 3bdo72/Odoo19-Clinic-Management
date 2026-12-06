@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <!-- Appointments by doctor and status -->
+    <record id="clinic_appointment_view_graph" model="ir.ui.view">
+        <field name="name">clinic.appointment.graph</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <graph string="Appointments by Doctor" type="bar" stacked="0" sample="1">
+                <field name="doctor_id"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+    <record id="clinic_appointment_view_pivot" model="ir.ui.view">
+        <field name="name">clinic.appointment.pivot</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <pivot string="Appointments">
+                <field name="doctor_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="id" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="clinic_appointment_report_action" model="ir.actions.act_window">
+        <field name="name">Appointments Analysis</field>
+        <field name="res_model">clinic.appointment</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="search_view_id" ref="clinic_appointment_view_search"/>
+    </record>
+
+    <!-- Consultations per week -->
+    <record id="clinic_consultation_view_graph" model="ir.ui.view">
+        <field name="name">clinic.consultation.graph</field>
+        <field name="model">clinic.consultation</field>
+        <field name="arch" type="xml">
+            <graph string="Consultations per Week" type="line" sample="1">
+                <field name="date" interval="week"/>
+                <field name="doctor_id"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="clinic_consultation_view_pivot" model="ir.ui.view">
+        <field name="name">clinic.consultation.pivot</field>
+        <field name="model">clinic.consultation</field>
+        <field name="arch" type="xml">
+            <pivot string="Consultations">
+                <field name="doctor_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="id" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="clinic_consultation_report_action" model="ir.actions.act_window">
+        <field name="name">Consultations Analysis</field>
+        <field name="res_model">clinic.consultation</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="search_view_id" ref="clinic_consultation_view_search"/>
+    </record>
+
+    <!-- Revenue per month -->
+    <record id="clinic_charge_view_graph" model="ir.ui.view">
+        <field name="name">clinic.charge.graph</field>
+        <field name="model">clinic.charge</field>
+        <field name="arch" type="xml">
+            <graph string="Revenue per Month" type="bar" sample="1">
+                <field name="payment_date" interval="month"/>
+                <field name="service_id"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="clinic_charge_view_pivot" model="ir.ui.view">
+        <field name="name">clinic.charge.pivot</field>
+        <field name="model">clinic.charge</field>
+        <field name="arch" type="xml">
+            <pivot string="Revenue">
+                <field name="service_id" type="row"/>
+                <field name="payment_date" interval="month" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="clinic_charge_report_action" model="ir.actions.act_window">
+        <field name="name">Revenue</field>
+        <field name="res_model">clinic.charge</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="search_view_id" ref="clinic_charge_view_search"/>
+    </record>
+</odoo>

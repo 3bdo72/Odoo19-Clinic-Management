@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="clinic_appointment_view_list" model="ir.ui.view">
+        <field name="name">clinic.appointment.list</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <list string="Appointments" sample="1"
+                  decoration-danger="state == 'no_show'"
+                  decoration-info="is_today and state in ('confirmed', 'in_progress')"
+                  decoration-warning="state == 'draft'"
+                  decoration-muted="state == 'cancelled'">
+                <field name="name"/>
+                <field name="start" widget="datetime"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="duration" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-info="state in ('confirmed', 'in_progress')"
+                       decoration-warning="state == 'draft'"
+                       decoration-danger="state == 'no_show'"
+                       decoration-muted="state == 'cancelled'"/>
+                <field name="is_today" column_invisible="1"/>
+                <field name="reason" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="clinic_appointment_view_calendar" model="ir.ui.view">
+        <field name="name">clinic.appointment.calendar</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <calendar string="Appointments" date_start="start" date_stop="end"
+                      color="doctor_id" mode="week" quick_create="true"
+                      event_limit="6">
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-warning="state == 'draft'"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="clinic_appointment_view_form" model="ir.ui.view">
+        <field name="name">clinic.appointment.form</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <form string="Appointment" class="o_clinic_form">
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_start" string="Start" type="object"
+                            class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_create_consultation" string="Consultation"
+                            type="object" class="btn-primary"
+                            invisible="state in ('done', 'cancelled', 'no_show')"/>
+                    <button name="action_done" string="Mark Done" type="object"
+                            invisible="state not in ('in_progress', 'confirmed')"/>
+                    <button name="action_no_show" string="No Show" type="object"
+                            invisible="state in ('done', 'cancelled', 'no_show')"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state in ('done', 'cancelled')"/>
+                    <button name="action_reset_draft" string="Reset to Draft"
+                            type="object" invisible="state == 'draft'"/>
+                    <button name="action_view_consultation" string="Open Consultation"
+                            type="object" class="oe_highlight"
+                            invisible="not consultation_id"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Appointment">
+                            <field name="patient_id"/>
+                            <field name="doctor_id"/>
+                            <field name="start"/>
+                            <field name="duration"/>
+                            <field name="end" readonly="1"/>
+                            <field name="date" invisible="1"/>
+                            <field name="is_today" column_invisible="1"/>
+                        </group>
+                        <group string="Details">
+                            <field name="color" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="reason"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Internal Note" name="note">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="clinic_appointment_view_search" model="ir.ui.view">
+        <field name="name">clinic.appointment.search</field>
+        <field name="model">clinic.appointment</field>
+        <field name="arch" type="xml">
+            <search string="Appointments">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="start"/>
+                <filter name="filter_today" string="Today"
+                        domain="[('date', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_week" string="This Week"
+                        domain="[('start', '&gt;=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter name="filter_upcoming" string="Upcoming"
+                        domain="[('start', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="filter_draft" string="To Confirm"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_confirmed" string="Confirmed"
+                        domain="[('state', '=', 'confirmed')]"/>
+                <filter name="filter_no_show" string="No Show"
+                        domain="[('state', '=', 'no_show')]"/>
+                <separator/>
+                <filter name="filter_my_appointments" string="My Appointments"
+                        domain="[('doctor_id.user_id', '=', uid)]"/>
+                    <filter name="group_doctor" string="Doctor" context="{'group_by': 'doctor_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_patient" string="Patient" context="{'group_by': 'patient_id'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'date'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="clinic_appointment_action" model="ir.actions.act_window">
+        <field name="name">Appointments</field>
+        <field name="res_model">clinic.appointment</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="search_view_id" ref="clinic_appointment_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Schedule the first appointment</p>
+            <p>The calendar colours every appointment with the color of its doctor,
+               and a doctor cannot be booked twice at the same time.</p>
+        </field>
+    </record>
+</odoo>

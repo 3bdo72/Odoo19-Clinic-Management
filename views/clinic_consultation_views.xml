@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="clinic_consultation_view_list" model="ir.ui.view">
+        <field name="name">clinic.consultation.list</field>
+        <field name="model">clinic.consultation</field>
+        <field name="arch" type="xml">
+            <list string="Consultations" sample="1"
+                  decoration-muted="state == 'draft'">
+                <field name="name"/>
+                <field name="date" widget="datetime"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="diagnosis" optional="show"/>
+                <field name="bmi" optional="hide"/>
+                <field name="total_amount" widget="monetary" optional="show"/>
+                <field name="payment_state" widget="badge" optional="show"
+                       decoration-success="payment_state == 'paid'"
+                       decoration-warning="payment_state == 'unpaid'"
+                       decoration-info="payment_state == 'partial'"/>
+                <field name="follow_up_date" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-info="state == 'in_progress'"
+                       decoration-muted="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="clinic_consultation_view_form" model="ir.ui.view">
+        <field name="name">clinic.consultation.form</field>
+        <field name="model">clinic.consultation</field>
+        <field name="arch" type="xml">
+            <form string="Consultation" class="o_clinic_form">
+                <header>
+                    <button name="action_done" string="Mark Done" type="object"
+                            class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_create_prescription" string="New Prescription"
+                            type="object" class="btn-primary"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_prescriptions" type="object"
+                                class="oe_stat_button" icon="fa-eyedropper">
+                            <field name="prescription_count" widget="statinfo"
+                                   string="Prescriptions"/>
+                        </button>
+                        <button name="action_add_charge" type="object"
+                                class="oe_stat_button" icon="fa-money">
+                            <field name="total_amount" widget="statinfo"
+                                   string="Charges"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Visit">
+                            <field name="patient_id"/>
+                            <field name="doctor_id"/>
+                            <field name="date"/>
+                            <field name="appointment_id"
+                                   options="{'no_create': True}"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Vitals" class="o_clinic_vitals">
+                            <label for="temperature"/>
+                            <div class="o_row">
+                                <field name="temperature"/>
+                            </div>
+                            <label for="bp_systolic" string="Blood Pressure"/>
+                            <div class="o_row">
+                                <field name="bp_systolic" placeholder="Sys"/>
+                                <span>/</span>
+                                <field name="bp_diastolic" placeholder="Dia"/>
+                            </div>
+                            <label for="pulse"/>
+                            <div class="o_row">
+                                <field name="pulse"/>
+                            </div>
+                            <label for="weight"/>
+                            <div class="o_row">
+                                <field name="weight"/>
+                            </div>
+                            <label for="height"/>
+                            <div class="o_row">
+                                <field name="height"/>
+                            </div>
+                            <label for="bmi"/>
+                            <div class="o_row">
+                                <field name="bmi"/>
+                                <span class="o_clinic_bmi_label">
+                                    <field name="bmi_category"/>
+                                </span>
+                            </div>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Clinical Notes" name="clinical">
+                            <group>
+                                <field name="symptoms" placeholder="What the patient reports"/>
+                                <field name="diagnosis" placeholder="Diagnosis"/>
+                                <field name="notes" placeholder="Notes"/>
+                                <field name="follow_up_date"/>
+                            </group>
+                        </page>
+                        <page string="Prescriptions" name="prescriptions">
+                            <field name="prescription_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="medicine_count"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Charges" name="charges">
+                            <field name="total_amount" invisible="1"/>
+                            <field name="payment_state" invisible="1"/>
+                            <field name="charge_ids">
+                                <list editable="bottom">
+                                    <field name="service_id"/>
+                                    <field name="name"/>
+                                    <field name="amount" widget="monetary"/>
+                                    <field name="payment_state" widget="badge"
+                                           decoration-success="payment_state == 'paid'"
+                                           decoration-warning="payment_state == 'unpaid'"/>
+                                    <field name="payment_date"/>
+                                    <button name="action_mark_paid" type="object"
+                                            string="Mark Paid" icon="fa-check"
+                                            invisible="payment_state == 'paid'"/>
+                                    <button name="action_mark_unpaid" type="object"
+                                            string="Mark Unpaid" icon="fa-undo"
+                                            invisible="payment_state == 'unpaid'"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="total_amount" widget="monetary"/>
+                                <field name="payment_state" widget="badge"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="clinic_consultation_view_search" model="ir.ui.view">
+        <field name="name">clinic.consultation.search</field>
+        <field name="model">clinic.consultation</field>
+        <field name="arch" type="xml">
+            <search string="Consultations">
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <filter name="filter_today" string="Today"
+                        domain="[('date', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter name="filter_week" string="This Week"
+                        domain="[('date', '&gt;=', (context_today() + relativedelta(weekday=MO(-1))).strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter name="filter_follow_up" string="With Follow-up"
+                        domain="[('follow_up_date', '!=', False)]"/>
+                <filter name="filter_unpaid" string="Unpaid"
+                        domain="[('payment_state', 'in', ('unpaid', 'partial'))]"/>
+                    <filter name="group_doctor" string="Doctor" context="{'group_by': 'doctor_id'}"/>
+                    <filter name="group_patient" string="Patient" context="{'group_by': 'patient_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_week" string="Week" context="{'group_by': 'date:week'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="clinic_consultation_action" model="ir.actions.act_window">
+        <field name="name">Consultations</field>
+        <field name="res_model">clinic.consultation</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="clinic_consultation_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No consultation yet</p>
+            <p>Open an appointment and press Consultation to record the vitals,
+               the diagnosis and the prescription.</p>
+        </field>
+    </record>
+</odoo>

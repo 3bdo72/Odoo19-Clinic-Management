@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="action_report_prescription" model="ir.actions.report">
+        <field name="name">Prescription</field>
+        <field name="model">clinic.prescription</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clinic_management.report_prescription</field>
+        <field name="report_file">clinic_management.report_prescription</field>
+        <field name="print_report_name">'Prescription - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_clinic_prescription"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_prescription_document">
+        <t t-set="company" t-value="o.company_id or env.company"/>
+        <div class="page o_clinic_prescription_report">
+            <div class="o_clinic_report_letterhead">
+                <div class="o_clinic_report_brand">
+                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)"
+                         class="o_clinic_report_logo" alt="Logo"/>
+                    <div>
+                        <div class="o_clinic_report_clinic" t-out="company.name"/>
+                        <div class="o_clinic_report_tag">Prescription</div>
+                        <div class="o_clinic_report_contact" t-if="company.street" t-out="company.street"/>
+                        <div class="o_clinic_report_contact">
+                            <span t-if="company.phone" t-out="company.phone"/>
+                            <t t-if="company.phone and company.email"> &#183; </t>
+                            <span t-if="company.email" t-out="company.email"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="o_clinic_report_meta">
+                    <div class="o_clinic_report_ref" t-out="o.name"/>
+                    <div class="o_clinic_report_date" t-out="o.date"/>
+                </div>
+            </div>
+
+            <div class="o_clinic_report_parties">
+                <div class="o_clinic_report_party">
+                    <div class="o_clinic_report_party_label">Patient</div>
+                    <div class="o_clinic_report_party_name" t-out="o.patient_id.name"/>
+                    <div class="o_clinic_report_party_line">
+                        <span t-if="o.patient_id.code" t-out="o.patient_id.code"/>
+                        <t t-if="o.patient_id.code and o.patient_id.age"> &#183; </t>
+                        <span t-if="o.patient_id.age" t-out="'%s years' % o.patient_id.age"/>
+                        <t t-if="o.patient_id.gender"> &#183; </t>
+                        <span t-if="o.patient_id.gender" t-out="dict(o.patient_id._fields['gender'].selection).get(o.patient_id.gender, '')"/>
+                    </div>
+                    <div class="o_clinic_report_party_line" t-if="o.patient_id.phone" t-out="o.patient_id.phone"/>
+                    <div class="o_clinic_report_party_line" t-if="o.patient_id.allergies">
+                        Allergies: <span t-out="o.patient_id.allergies"/>
+                    </div>
+                </div>
+                <div class="o_clinic_report_party">
+                    <div class="o_clinic_report_party_label">Prescribed by</div>
+                    <div class="o_clinic_report_party_name" t-out="o.doctor_id.name"/>
+                    <div class="o_clinic_report_party_line" t-if="o.doctor_id.specialization_id"
+                         t-out="o.doctor_id.specialization_id.name"/>
+                    <div class="o_clinic_report_party_line" t-if="o.doctor_id.license_number">
+                        License <span t-out="o.doctor_id.license_number"/>
+                    </div>
+                    <div class="o_clinic_report_party_line" t-if="o.consultation_id"
+                         t-out="'Consultation %s' % o.consultation_id.name"/>
+                </div>
+            </div>
+
+            <table class="o_clinic_report_table">
+                <thead>
+                    <tr>
+                        <th style="width: 6%;">#</th>
+                        <th style="width: 30%;">Medicine</th>
+                        <th style="width: 14%;">Dose</th>
+                        <th style="width: 16%;">Frequency</th>
+                        <th style="width: 12%;">Duration</th>
+                        <th style="width: 22%;">Instructions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="o.line_ids" t-as="line">
+                        <td><span t-out="line_index + 1"/></td>
+                        <td>
+                            <span class="o_clinic_report_medicine" t-out="line.medicine_id.name"/>
+                            <t t-if="line.medicine_id.strength">
+                                <span class="o_clinic_report_strength" t-out="line.medicine_id.strength"/>
+                            </t>
+                        </td>
+                        <td><span t-out="line.dose"/></td>
+                        <td><span t-out="line.frequency_label"/></td>
+                        <td><span t-out="line.duration_days"/> days</td>
+                        <td><span t-out="line.instructions"/></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div t-if="o.note" class="o_clinic_report_advice">
+                <div class="o_clinic_report_advice_label">Advice</div>
+                <div t-out="o.note"/>
+            </div>
+
+            <div class="o_clinic_report_signature">
+                <div class="o_clinic_report_signature_line"/>
+                <div class="o_clinic_report_signature_name" t-out="o.doctor_id.name"/>
+                <div class="o_clinic_report_signature_role">Signature</div>
+            </div>
+
+            <div class="o_clinic_report_footer">
+                <span t-out="'%s &#183; %s' % (company.name, o.name)"/>
+                <span>Prescription issued electronically</span>
+            </div>
+        </div>
+    </template>
+
+    <template id="report_prescription">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="clinic_management.report_prescription_document"/>
+            </t>
+        </t>
+    </template>
+</odoo>

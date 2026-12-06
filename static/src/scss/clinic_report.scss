@@ -1,0 +1,184 @@
+// Clinic Management - printed documents.
+// Loaded in the report asset bundle so the PDF keeps its own styling.
+
+$clinic-ink: #14202e;
+$clinic-ink-soft: #24334a;
+$clinic-teal: #0fa3a3;
+$clinic-line: #dfe6ef;
+$clinic-muted: #7b8798;
+
+.o_clinic_prescription_report {
+    padding: 18px 22px 8px;
+    color: $clinic-ink;
+    font-size: 13px;
+
+    .o_clinic_report_letterhead {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding-bottom: 12px;
+        border-bottom: 3px solid $clinic-teal;
+    }
+
+    .o_clinic_report_brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .o_clinic_report_logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+    }
+
+    .o_clinic_report_clinic {
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.15;
+        color: $clinic-ink;
+    }
+
+    .o_clinic_report_tag {
+        font-size: 11px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: $clinic-teal;
+        font-weight: 600;
+    }
+
+    .o_clinic_report_contact {
+        font-size: 11px;
+        color: $clinic-muted;
+        margin-top: 2px;
+    }
+
+    .o_clinic_report_meta {
+        text-align: right;
+        font-size: 12px;
+
+        .o_clinic_report_ref {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .o_clinic_report_date {
+            color: $clinic-muted;
+        }
+    }
+
+    .o_clinic_report_parties {
+        display: flex;
+        gap: 16px;
+        margin: 16px 0 14px;
+    }
+
+    .o_clinic_report_party {
+        flex: 1 1 0;
+        border: 1px solid $clinic-line;
+        border-radius: 6px;
+        padding: 10px 12px;
+        background: #f7fafc;
+
+        .o_clinic_report_party_label {
+            font-size: 10px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: $clinic-muted;
+        }
+
+        .o_clinic_report_party_name {
+            font-size: 14px;
+            font-weight: 700;
+            color: $clinic-ink;
+            margin: 2px 0 2px;
+        }
+
+        .o_clinic_report_party_line {
+            font-size: 11.5px;
+            color: $clinic-ink-soft;
+        }
+    }
+
+    table.o_clinic_report_table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 4px;
+
+        th {
+            background: #eaf6f6;
+            color: $clinic-ink;
+            font-size: 11px;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            text-align: left;
+            padding: 7px 8px;
+            border-bottom: 1px solid $clinic-teal;
+        }
+
+        td {
+            padding: 7px 8px;
+            border-bottom: 1px solid $clinic-line;
+            vertical-align: top;
+            font-size: 12.5px;
+        }
+
+        tbody tr:nth-child(even) td {
+            background: #fafcfe;
+        }
+
+        .o_clinic_report_medicine {
+            font-weight: 600;
+        }
+
+        .o_clinic_report_strength {
+            color: $clinic-muted;
+            font-weight: 400;
+        }
+    }
+
+    .o_clinic_report_advice {
+        margin-top: 14px;
+        border-left: 3px solid $clinic-teal;
+        padding: 8px 12px;
+        background: #f5fbfb;
+
+        .o_clinic_report_advice_label {
+            font-size: 10px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: $clinic-muted;
+        }
+    }
+
+    .o_clinic_report_signature {
+        margin-top: 46px;
+        margin-left: auto;
+        width: 230px;
+        text-align: center;
+
+        .o_clinic_report_signature_line {
+            border-top: 1px solid #9aa6b6;
+            height: 28px;
+        }
+
+        .o_clinic_report_signature_name {
+            font-weight: 600;
+        }
+
+        .o_clinic_report_signature_role {
+            font-size: 11px;
+            color: $clinic-muted;
+        }
+    }
+
+    .o_clinic_report_footer {
+        margin-top: 26px;
+        padding-top: 8px;
+        border-top: 1px solid $clinic-line;
+        font-size: 10.5px;
+        color: $clinic-muted;
+        display: flex;
+        justify-content: space-between;
+    }
+}

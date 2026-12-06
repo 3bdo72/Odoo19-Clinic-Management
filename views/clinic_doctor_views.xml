@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="clinic_doctor_view_list" model="ir.ui.view">
+        <field name="name">clinic.doctor.list</field>
+        <field name="model">clinic.doctor</field>
+        <field name="arch" type="xml">
+            <list string="Doctors" sample="1">
+                <field name="name"/>
+                <field name="specialization_id"/>
+                <field name="license_number"/>
+                <field name="availability_summary"/>
+                <field name="consultation_fee" widget="monetary"/>
+                <field name="appointment_count"/>
+                <field name="patient_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="clinic_doctor_view_form" model="ir.ui.view">
+        <field name="name">clinic.doctor.form</field>
+        <field name="model">clinic.doctor</field>
+        <field name="arch" type="xml">
+            <form string="Doctor" class="o_clinic_form">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_appointments" type="object"
+                                class="oe_stat_button" icon="fa-calendar-check-o">
+                            <field name="appointment_count" widget="statinfo"
+                                   string="Appointments"/>
+                        </button>
+                        <button name="action_view_consultations" type="object"
+                                class="oe_stat_button" icon="fa-stethoscope">
+                            <field name="consultation_count" widget="statinfo"
+                                   string="Consultations"/>
+                        </button>
+                    </div>
+                    <field name="image_128" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Profile">
+                            <field name="employee_id"
+                                   options="{'no_create': True}"/>
+                            <field name="specialization_id"
+                                   options="{'no_create': False}"/>
+                            <field name="license_number"/>
+                            <field name="consultation_fee"/>
+                            <field name="user_id"/>
+                        </group>
+                        <group string="Calendar">
+                            <field name="color" widget="color_picker"/>
+                            <field name="availability_summary"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Weekly Availability" name="availability">
+                            <field name="availability_ids">
+                                <list editable="bottom">
+                                    <field name="weekday"/>
+                                    <field name="hour_from" widget="float_time"/>
+                                    <field name="hour_to" widget="float_time"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="clinic_doctor_view_search" model="ir.ui.view">
+        <field name="name">clinic.doctor.search</field>
+        <field name="model">clinic.doctor</field>
+        <field name="arch" type="xml">
+            <search string="Doctors">
+                <field name="name"/>
+                <field name="specialization_id"/>
+                <field name="employee_id"/>
+                <filter name="filter_my_profile" string="My Profile"
+                        domain="[('user_id', '=', uid)]"/>
+                    <filter name="group_specialization" string="Specialization"
+                            context="{'group_by': 'specialization_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="clinic_doctor_action" model="ir.actions.act_window">
+        <field name="name">Doctors</field>
+        <field name="res_model">clinic.doctor</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="clinic_doctor_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the doctors of the clinic</p>
+            <p>A doctor is an employee with a specialization, a license number,
+               a consultation fee and a weekly availability.</p>
+        </field>
+    </record>
+</odoo>

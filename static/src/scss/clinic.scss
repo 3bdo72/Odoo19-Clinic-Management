@@ -1,0 +1,317 @@
+// Clinic Management - backend styling.
+// Scoped to the clinic views so the rest of the backend keeps its own look.
+
+$clinic-ink: #14202e;
+$clinic-ink-soft: #24334a;
+$clinic-accent: #1f7ae0;
+$clinic-teal: #0fa3a3;
+$clinic-warn: #e8a33d;
+$clinic-danger: #d9534f;
+$clinic-success: #1f9d6b;
+$clinic-line: #e2e7ef;
+$clinic-surface: #ffffff;
+$clinic-canvas: #f5f7fb;
+
+// ------------------------------------------------------------------ kanban
+.o_kanban_clinic_patient {
+    .o_kanban_renderer {
+        background-color: $clinic-canvas;
+    }
+
+    .o_kanban_group_header {
+        font-weight: 600;
+    }
+}
+
+.o_clinic_patient_card {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid $clinic-line;
+    background: $clinic-surface;
+    box-shadow: 0 1px 2px rgba(20, 32, 46, .06);
+    transition: box-shadow .15s ease, transform .15s ease;
+
+    &:hover {
+        box-shadow: 0 6px 18px rgba(20, 32, 46, .12);
+        transform: translateY(-1px);
+    }
+
+    .o_clinic_patient_avatar {
+        flex: 0 0 56px;
+
+        img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid $clinic-ink-soft;
+            background: #eef2f8;
+        }
+    }
+
+    .o_clinic_patient_body {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .o_clinic_patient_name {
+        font-weight: 600;
+        font-size: 1.02rem;
+        color: $clinic-ink;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .o_clinic_patient_code {
+        font-size: .78rem;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: #7b8798;
+    }
+
+    .o_clinic_patient_line,
+    .o_clinic_patient_doctor {
+        font-size: .85rem;
+        color: $clinic-ink-soft;
+        margin-top: 2px;
+
+        i {
+            width: 14px;
+            color: $clinic-teal;
+        }
+    }
+}
+
+// --------------------------------------------------------------- dashboard
+.o_clinic_dashboard {
+    padding: 4px 8px 24px;
+
+    .o_clinic_dashboard_header {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin: 8px 0 18px;
+    }
+
+    .o_clinic_dashboard_title {
+        margin: 0;
+        font-weight: 700;
+        color: $clinic-ink;
+    }
+
+    .o_clinic_dashboard_subtitle {
+        color: #7b8798;
+        font-size: .9rem;
+    }
+}
+
+.o_clinic_kpi_grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.o_clinic_kpi {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid $clinic-line;
+    background: $clinic-surface;
+    box-shadow: 0 1px 2px rgba(20, 32, 46, .05);
+    text-decoration: none;
+    cursor: pointer;
+    transition: box-shadow .15s ease, transform .15s ease;
+
+    &:hover {
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(20, 32, 46, .12);
+        transform: translateY(-1px);
+    }
+
+    .o_clinic_kpi_value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        line-height: 1.1;
+        color: $clinic-ink;
+    }
+
+    .o_clinic_kpi_label {
+        font-size: .82rem;
+        letter-spacing: .02em;
+        color: #6b7789;
+        text-transform: uppercase;
+    }
+
+    &.o_clinic_kpi_primary {
+        border-left: 4px solid $clinic-accent;
+    }
+
+    &.o_clinic_kpi_info {
+        border-left: 4px solid $clinic-teal;
+    }
+
+    &.o_clinic_kpi_warning {
+        border-left: 4px solid $clinic-warn;
+    }
+
+    &.o_clinic_kpi_success {
+        border-left: 4px solid $clinic-success;
+    }
+
+    &.o_clinic_kpi_danger {
+        border-left: 4px solid $clinic-danger;
+    }
+
+    &.o_clinic_kpi_neutral {
+        border-left: 4px solid $clinic-ink-soft;
+    }
+}
+
+.o_clinic_dashboard_columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.o_clinic_dashboard_panel {
+    border: 1px solid $clinic-line;
+    border-radius: 12px;
+    background: $clinic-surface;
+    padding: 12px 14px 6px;
+
+    h3 {
+        font-size: .95rem;
+        font-weight: 600;
+        color: $clinic-ink;
+        margin: 2px 0 10px;
+    }
+
+    .o_list_renderer {
+        font-size: .86rem;
+    }
+}
+
+@media (max-width: 1200px) {
+    .o_clinic_kpi_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .o_clinic_dashboard_columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+// ------------------------------------------------------------------- forms
+// Clinic forms use the full width of the screen: the default Odoo sheet is
+// capped at 1400px and leaves an empty grey column on wide monitors.
+.o_form_view.o_clinic_form {
+    .o_form_sheet_bg {
+        max-width: 100%;
+    }
+
+    .o_form_sheet {
+        max-width: 100%;
+    }
+}
+
+.o_clinic_vitals {
+    .o_row {
+        gap: 6px;
+        align-items: center;
+    }
+
+    .o_clinic_bmi_label {
+        color: $clinic-teal;
+        font-weight: 600;
+    }
+}
+
+.o_form_view.o_clinic_form .oe_avatar {
+    .img,
+    img {
+        width: 96px;
+        height: 96px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid $clinic-line;
+        background: #eef2f8;
+    }
+}
+
+.o_clinic_form_tags {
+    margin: 4px 0 12px;
+}
+
+// --------------------------------------------------------------- calendar
+.o_calendar_renderer {
+    .o_clinic_appointment_event {
+        border-radius: 4px;
+    }
+
+    // In the week and day grids a 45 minute slot is one line tall, so the hour
+    // and the appointment reference share that line instead of the title being
+    // clipped away.
+    .fc-timeGridWeek-view .fc-event .fc-event-main,
+    .fc-timeGridDay-view .fc-event .fc-event-main {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        overflow: hidden;
+
+        // The row already gives the hour; the line belongs to the appointment.
+        .fc-time {
+            display: none !important;
+        }
+
+        .o_event_title {
+            flex: 1 1 auto;
+            min-width: 0;
+            font-weight: 600;
+            font-size: .74rem;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+
+    .fc-dayGridMonth-view .fc-event .o_event_title {
+        font-weight: 600;
+    }
+}
+
+// ----------------------------------------------------------------- report
+.o_clinic_prescription_report {
+    .o_clinic_report_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid $clinic-teal;
+        padding-bottom: 8px;
+    }
+
+    .o_clinic_report_table {
+        th {
+            background: #eef4fb;
+            color: $clinic-ink;
+        }
+    }
+
+    .o_clinic_report_signature {
+        width: 220px;
+        text-align: center;
+
+        .o_clinic_report_signature_line {
+            border-top: 1px solid #9aa6b6;
+            margin-bottom: 6px;
+            height: 32px;
+        }
+    }
+}

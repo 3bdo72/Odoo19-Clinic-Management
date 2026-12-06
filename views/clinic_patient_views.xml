@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="clinic_patient_view_list" model="ir.ui.view">
+        <field name="name">clinic.patient.list</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <list string="Patients" sample="1"
+                  decoration-muted="status == 'inactive'"
+                  decoration-info="status == 'new'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="gender" optional="show"/>
+                <field name="age" optional="show"/>
+                <field name="blood_type" optional="hide"/>
+                <field name="phone" widget="phone" options="{'enable_sms': False}" optional="show"/>
+                <field name="doctor_id" optional="show"/>
+                <field name="patient_since" optional="hide"/>
+                <field name="last_visit" optional="show"/>
+                <field name="status" widget="badge"
+                       decoration-success="status == 'active'"
+                       decoration-info="status == 'new'"
+                       decoration-muted="status == 'inactive'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="clinic_patient_view_kanban" model="ir.ui.view">
+        <field name="name">clinic.patient.kanban</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_clinic_patient" default_group_by="status"
+                    sample="1" quick_create="false">
+                <field name="image_128"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="phone"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="blood_type"/>
+                <field name="doctor_id"/>
+                <field name="status"/>
+                <field name="appointment_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_clinic_patient_card">
+                            <div class="o_clinic_patient_avatar">
+                                <field name="image_128" widget="image"
+                                       class="o_image_64_cover"/>
+                            </div>
+                            <div class="o_clinic_patient_body">
+                                <div class="o_clinic_patient_name">
+                                    <field name="name"/>
+                                </div>
+                                <div class="o_clinic_patient_code">
+                                    <field name="code"/>
+                                </div>
+                                <div class="o_clinic_patient_line">
+                                    <i class="fa fa-phone" title="Phone"/>
+                                    <field name="phone" widget="phone" options="{'enable_sms': False}"/>
+                                </div>
+                                <div class="o_clinic_patient_line">
+                                    <field name="age"/> yrs
+                                    <t t-if="record.gender.raw_value"> ·
+                                        <field name="gender"/>
+                                    </t>
+                                    <t t-if="record.blood_type.raw_value"> ·
+                                        <field name="blood_type"/>
+                                    </t>
+                                </div>
+                                <div class="o_clinic_patient_doctor">
+                                    <i class="fa fa-user-md" title="Doctor"/>
+                                    <field name="doctor_id"/>
+                                </div>
+                            </div>
+                        </div>
+                        <footer>
+                            <field name="status" widget="badge"
+                                   decoration-success="status == 'active'"
+                                   decoration-info="status == 'new'"
+                                   decoration-muted="status == 'inactive'"/>
+                            <span class="ms-auto text-muted">
+                                <i class="fa fa-calendar" title="Appointments"/> <field name="appointment_count"/>
+                            </span>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="clinic_patient_view_form" model="ir.ui.view">
+        <field name="name">clinic.patient.form</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <form string="Patient" class="o_clinic_form">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_appointments" type="object"
+                                class="oe_stat_button" icon="fa-calendar-check-o">
+                            <field name="appointment_count" widget="statinfo"
+                                   string="Appointments"/>
+                        </button>
+                        <button name="action_view_consultations" type="object"
+                                class="oe_stat_button" icon="fa-stethoscope">
+                            <field name="consultation_count" widget="statinfo"
+                                   string="Consultations"/>
+                        </button>
+                        <button name="action_view_prescriptions" type="object"
+                                class="oe_stat_button" icon="fa-eyedropper">
+                            <field name="prescription_count" widget="statinfo"
+                                   string="Prescriptions"/>
+                        </button>
+                    </div>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Patient name"/></h1>
+                        <h3 class="text-muted"><field name="code" readonly="1"/></h3>
+                    </div>
+                    <div class="o_clinic_form_tags">
+                        <field name="status" widget="badge"
+                               decoration-success="status == 'active'"
+                               decoration-info="status == 'new'"
+                               decoration-muted="status == 'inactive'"/>
+                    </div>
+                    <group>
+                        <group string="Personal">
+                            <field name="gender"/>
+                            <field name="birthdate"/>
+                            <field name="age"/>
+                            <field name="blood_type"/>
+                            <field name="patient_since"/>
+                        </group>
+                        <group string="Contact">
+                            <field name="phone" widget="phone" options="{'enable_sms': False}"/>
+                            <field name="email" widget="email"/>
+                            <field name="emergency_contact_name"/>
+                            <field name="emergency_contact_phone"/>
+                            <field name="doctor_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Medical" name="medical">
+                            <group>
+                                <field name="allergies"
+                                       placeholder="Allergies and intolerances"/>
+                            </group>
+                            <field name="notes" placeholder="Notes"/>
+                        </page>
+                        <page string="Appointments" name="appointments">
+                            <field name="appointment_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="start"/>
+                                    <field name="doctor_id"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Consultations" name="consultations">
+                            <field name="consultation_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="doctor_id"/>
+                                    <field name="diagnosis"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Prescriptions" name="prescriptions">
+                            <field name="prescription_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="doctor_id"/>
+                                    <field name="medicine_count"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="clinic_patient_view_search" model="ir.ui.view">
+        <field name="name">clinic.patient.search</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <search string="Patients">
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <field name="phone"/>
+                <field name="doctor_id"/>
+                <field name="partner_id"/>
+                <filter name="filter_active" string="Active Patients"
+                        domain="[('status', '=', 'active')]"/>
+                <filter name="filter_new" string="New Patients"
+                        domain="[('status', '=', 'new')]"/>
+                <filter name="filter_inactive" string="Inactive"
+                        domain="[('status', '=', 'inactive')]"/>
+                <separator/>
+                <filter name="filter_this_month" string="Registered This Month"
+                        domain="[('patient_since', '&gt;=', context_today().strftime('%Y-%m-01'))]"/>
+                <filter name="filter_allergies" string="With Allergies"
+                        domain="[('allergies', '!=', False)]"/>
+                <separator/>
+                <filter name="filter_my_patients" string="My Patients"
+                        domain="[('doctor_id.user_id', '=', uid)]"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_doctor" string="Primary Doctor" context="{'group_by': 'doctor_id'}"/>
+                    <filter name="group_gender" string="Gender" context="{'group_by': 'gender'}"/>
+                    <filter name="group_blood" string="Blood Type" context="{'group_by': 'blood_type'}"/>
+                    <filter name="group_month" string="Registration Month" context="{'group_by': 'patient_since:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="clinic_patient_action" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">clinic.patient</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="clinic_patient_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register your first patient</p>
+            <p>A patient is linked to a contact, so the phone, email and photo stay
+               in the address book.</p>
+        </field>
+    </record>
+</odoo>

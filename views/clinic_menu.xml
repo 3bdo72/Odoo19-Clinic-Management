@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <menuitem id="menu_clinic_root" name="Clinic" sequence="16"
+              web_icon="clinic_management,static/description/icon.png"
+              groups="group_clinic_receptionist"/>
+
+    <menuitem id="menu_clinic_dashboard" name="Dashboard"
+              parent="menu_clinic_root" action="clinic_dashboard_action"
+              sequence="1"/>
+
+    <menuitem id="menu_clinic_patients" name="Patients"
+              parent="menu_clinic_root" action="clinic_patient_action"
+              sequence="10"/>
+    <menuitem id="menu_clinic_appointments" name="Appointments"
+              parent="menu_clinic_root" action="clinic_appointment_action"
+              sequence="20"/>
+    <menuitem id="menu_clinic_consultations" name="Consultations"
+              parent="menu_clinic_root" action="clinic_consultation_action"
+              sequence="30"/>
+    <menuitem id="menu_clinic_prescriptions" name="Prescriptions"
+              parent="menu_clinic_root" action="clinic_prescription_action"
+              sequence="40"/>
+    <menuitem id="menu_clinic_charges" name="Charges"
+              parent="menu_clinic_root" action="clinic_charge_action"
+              sequence="50"/>
+    <menuitem id="menu_clinic_doctors" name="Doctors"
+              parent="menu_clinic_root" action="clinic_doctor_action"
+              sequence="60"/>
+
+    <menuitem id="menu_clinic_reporting" name="Reporting"
+              parent="menu_clinic_root" sequence="80"
+              groups="group_clinic_manager"/>
+    <menuitem id="menu_clinic_report_appointments" name="Appointments Analysis"
+              parent="menu_clinic_reporting"
+              action="clinic_appointment_report_action" sequence="1"/>
+    <menuitem id="menu_clinic_report_consultations" name="Consultations Analysis"
+              parent="menu_clinic_reporting"
+              action="clinic_consultation_report_action" sequence="2"/>
+    <menuitem id="menu_clinic_report_revenue" name="Revenue"
+              parent="menu_clinic_reporting"
+              action="clinic_charge_report_action" sequence="3"/>
+
+    <menuitem id="menu_clinic_configuration" name="Configuration"
+              parent="menu_clinic_root" sequence="90"
+              groups="group_clinic_manager"/>
+    <menuitem id="menu_clinic_config_specialization" name="Specializations"
+              parent="menu_clinic_configuration"
+              action="clinic_specialization_action" sequence="1"/>
+    <menuitem id="menu_clinic_config_medicines" name="Medicines"
+              parent="menu_clinic_configuration"
+              action="clinic_medicine_action" sequence="2"/>
+    <menuitem id="menu_clinic_config_services" name="Services"
+              parent="menu_clinic_configuration"
+              action="clinic_service_action" sequence="3"/>
+</odoo>

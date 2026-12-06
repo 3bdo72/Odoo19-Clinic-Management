@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="hr_employee_view_form_clinic" model="ir.ui.view">
+        <field name="name">hr.employee.form.clinic</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Clinic" name="clinic">
+                    <group>
+                        <group string="Doctor">
+                            <field name="is_clinic_doctor"/>
+                            <field name="clinic_specialization_id"/>
+                            <button name="action_open_clinic_doctor" type="object"
+                                    string="Doctor Profile" class="btn-link"
+                                    icon="fa-user-md"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

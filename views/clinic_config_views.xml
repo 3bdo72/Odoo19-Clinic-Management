@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <!-- Specializations -->
+    <record id="clinic_specialization_view_list" model="ir.ui.view">
+        <field name="name">clinic.specialization.list</field>
+        <field name="model">clinic.specialization</field>
+        <field name="arch" type="xml">
+            <list string="Specializations" editable="bottom">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="doctor_count"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="clinic_specialization_action" model="ir.actions.act_window">
+        <field name="name">Specializations</field>
+        <field name="res_model">clinic.specialization</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Medicines -->
+    <record id="clinic_medicine_view_list" model="ir.ui.view">
+        <field name="name">clinic.medicine.list</field>
+        <field name="model">clinic.medicine</field>
+        <field name="arch" type="xml">
+            <list string="Medicines" editable="bottom" sample="1">
+                <field name="name"/>
+                <field name="form"/>
+                <field name="strength"/>
+                <field name="prescription_line_count"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="clinic_medicine_view_search" model="ir.ui.view">
+        <field name="name">clinic.medicine.search</field>
+        <field name="model">clinic.medicine</field>
+        <field name="arch" type="xml">
+            <search string="Medicines">
+                <field name="name"/>
+                <filter name="filter_archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+                    <filter name="group_form" string="Form" context="{'group_by': 'form'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="clinic_medicine_action" model="ir.actions.act_window">
+        <field name="name">Medicines</field>
+        <field name="res_model">clinic.medicine</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="clinic_medicine_view_search"/>
+    </record>
+
+    <!-- Services -->
+    <record id="clinic_service_view_list" model="ir.ui.view">
+        <field name="name">clinic.service.list</field>
+        <field name="model">clinic.service</field>
+        <field name="arch" type="xml">
+            <list string="Services" editable="bottom" sample="1">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="category"/>
+                <field name="price" widget="monetary"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="clinic_service_view_search" model="ir.ui.view">
+        <field name="name">clinic.service.search</field>
+        <field name="model">clinic.service</field>
+        <field name="arch" type="xml">
+            <search string="Services">
+                <field name="name"/>
+                <filter name="filter_archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="clinic_service_action" model="ir.actions.act_window">
+        <field name="name">Services</field>
+        <field name="res_model">clinic.service</field>
+        <field name="view_mode">list</field>
+        <field name="search_view_id" ref="clinic_service_view_search"/>
+    </record>
+</odoo>

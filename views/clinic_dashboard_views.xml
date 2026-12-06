@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="clinic_dashboard_view_form" model="ir.ui.view">
+        <field name="name">clinic.dashboard.form</field>
+        <field name="model">clinic.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard" class="o_clinic_form" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="o_clinic_dashboard">
+                        <div class="o_clinic_dashboard_header">
+                            <h1 class="o_clinic_dashboard_title">Clinic overview</h1>
+                            <span class="o_clinic_dashboard_subtitle">
+                                Live indicators of the clinic
+                            </span>
+                        </div>
+                        <div class="o_clinic_kpi_grid">
+                            <a type="object" name="action_open_appointments_today"
+                               class="o_clinic_kpi o_clinic_kpi_primary">
+                                <span class="o_clinic_kpi_value">
+                                    <field name="appointments_today"/>
+                                </span>
+                                <span class="o_clinic_kpi_label">Appointments today</span>
+                            </a>
+                            <a type="object" name="action_open_patients_today"
+                               class="o_clinic_kpi o_clinic_kpi_info">
+                                <span class="o_clinic_kpi_value">
+                                    <field name="patients_today"/>
+                                </span>
+                                <span class="o_clinic_kpi_label">Patients today</span>
+                            </a>
+                            <a type="object" name="action_open_pending"
+                               class="o_clinic_kpi o_clinic_kpi_warning">
+                                <span class="o_clinic_kpi_value">
+                                    <field name="pending_confirmations"/>
+                                </span>
+                                <span class="o_clinic_kpi_label">To confirm</span>
+                            </a>
+                            <a type="object" name="action_open_consultations_week"
+                               class="o_clinic_kpi o_clinic_kpi_neutral">
+                                <span class="o_clinic_kpi_value">
+                                    <field name="consultations_week"/>
+                                </span>
+                                <span class="o_clinic_kpi_label">Consultations this week</span>
+                            </a>
+                            <a type="object" name="action_open_revenue"
+                               class="o_clinic_kpi o_clinic_kpi_success">
+                                <span class="o_clinic_kpi_value">
+                                    <field name="revenue_month" widget="monetary"/>
+                                </span>
+                                <span class="o_clinic_kpi_label">Revenue this month</span>
+                            </a>
+                            <a type="object" name="action_open_new_patients"
+                               class="o_clinic_kpi o_clinic_kpi_primary">
+                                <span class="o_clinic_kpi_value">
+                                    <field name="new_patients_month"/>
+                                </span>
+                                <span class="o_clinic_kpi_label">New patients</span>
+                            </a>
+                            <a type="object" name="action_open_unpaid"
+                               class="o_clinic_kpi o_clinic_kpi_danger">
+                                <span class="o_clinic_kpi_value">
+                                    <field name="unpaid_amount" widget="monetary"/>
+                                </span>
+                                <span class="o_clinic_kpi_label">Outstanding</span>
+                            </a>
+                        </div>
+                        <div class="o_clinic_dashboard_columns">
+                            <div class="o_clinic_dashboard_panel">
+                                <h3>Today's appointments</h3>
+                                <field name="today_appointment_ids" readonly="1">
+                                    <list create="false" delete="false">
+                                        <field name="start" widget="datetime"/>
+                                        <field name="patient_id"/>
+                                        <field name="doctor_id"/>
+                                        <field name="state" widget="badge"
+                                               decoration-success="state == 'done'"
+                                               decoration-info="state == 'in_progress'"/>
+                                    </list>
+                                </field>
+                            </div>
+                            <div class="o_clinic_dashboard_panel">
+                                <h3>Upcoming follow-ups</h3>
+                                <field name="follow_up_ids" readonly="1">
+                                    <list create="false" delete="false">
+                                        <field name="follow_up_date"/>
+                                        <field name="patient_id"/>
+                                        <field name="doctor_id"/>
+                                        <field name="diagnosis"/>
+                                    </list>
+                                </field>
+                            </div>
+                            <div class="o_clinic_dashboard_panel">
+                                <h3>Outstanding charges</h3>
+                                <field name="unpaid_charge_ids" readonly="1">
+                                    <list create="false" delete="false">
+                                        <field name="name"/>
+                                        <field name="patient_id"/>
+                                        <field name="amount" widget="monetary"/>
+                                    </list>
+                                </field>
+                            </div>
+                            <div class="o_clinic_dashboard_panel">
+                                <h3>Newest patients</h3>
+                                <field name="recent_patient_ids" readonly="1">
+                                    <list create="false" delete="false">
+                                        <field name="name"/>
+                                        <field name="code"/>
+                                        <field name="patient_since"/>
+                                        <field name="doctor_id"/>
+                                    </list>
+                                </field>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="clinic_dashboard_action" model="ir.actions.act_window">
+        <field name="name">Dashboard</field>
+        <field name="res_model">clinic.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" eval="ref('clinic_dashboard_main')"/>
+        <field name="target">main</field>
+    </record>
+</odoo>

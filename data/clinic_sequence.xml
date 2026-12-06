@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Abdelrahman Soliman -->
+<!-- License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo noupdate="1">
+    <record id="seq_clinic_patient" model="ir.sequence">
+        <field name="name">Clinic Patient</field>
+        <field name="code">clinic.patient</field>
+        <field name="prefix">PAT/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_clinic_appointment" model="ir.sequence">
+        <field name="name">Clinic Appointment</field>
+        <field name="code">clinic.appointment</field>
+        <field name="prefix">APT/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_clinic_consultation" model="ir.sequence">
+        <field name="name">Clinic Consultation</field>
+        <field name="code">clinic.consultation</field>
+        <field name="prefix">CONS/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_clinic_prescription" model="ir.sequence">
+        <field name="name">Clinic Prescription</field>
+        <field name="code">clinic.prescription</field>
+        <field name="prefix">RX/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>
